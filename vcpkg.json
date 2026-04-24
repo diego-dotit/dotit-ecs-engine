@@ -1,0 +1,14 @@
+{
+    "name": "dotit-ecs-engine",
+    "version": "0.0.1",
+    "dependencies": [
+        "raylib",
+        "glfw3",
+        "glm",
+        "imgui",
+        "box2d",
+        "spdlog",
+        "nlohmann-json",
+        "joltphysics"
+    ]
+}
