@@ -23,28 +23,18 @@ src/
 │   ├── HierarchyComponent.h            # parent EntityID + children vector
 │   ├── RigidBody3DComponent.h          # Jolt physics body data
 │   ├── Collider3DComponent.h           # Jolt collider shape
-│   ├── DebugComponent.h                # debug visualization flags
-│   ├── ShipControlComponent.h          # empty marker component (player-controlled ship)
-│   ├── ShipMovementComponent.h         # movement physics state: targetEntity/Direction, angular/linear velocity+acceleration
-│   ├── OrbitCameraComponent.h          # target entity, distance, yaw, pitch, sensitivity, min/maxDistance
-│   └── SkyboxComponent.h              # skybox texture/shader state
+│   └── DebugComponent.h                # debug visualization flags
 │
 ├── systems/
 │   ├── CameraSystem.h/.cpp             # syncs active Camera3D from entity data
 │   ├── Renderer3DSystem.h/.cpp         # model load/draw/cache; depends on CameraSystem
 │   ├── PhysicsSystem.h/.cpp            # Jolt fixed-step; bodyMap (EntityID→JPH::BodyID); syncs Transform3D
 │   ├── InputSystem.h                   # InputSystem<TAction>: bind lambdas, ActionState per action
-│   ├── DebugSystem.h/.cpp              # debug overlays (conditional on Config::DEBUG_MODE)
-│   ├── ShipPlayerControlSystem.h/.cpp  # player input → ShipMovement; depends on InputSystem, CameraSystem, PhysicsSystem
-│   ├── ShipOrientationSystem.h/.cpp    # physics-based angular/linear acceleration; depends on PhysicsSystem
-│   ├── CameraControllerSystem.h/.cpp  # orbit camera; depends on InputSystem<Action>
-│   └── SkyboxSystem.h/.cpp            # skybox render; depends on CameraSystem; path-keyed texture cache
+│   └── DebugSystem.h/.cpp              # debug overlays (conditional on Config::DEBUG_MODE)
 │
 ├── prefabs/
-│   ├── CameraPrefab.h/.cpp             # Transform3D + CameraComponent
-│   ├── SpaceShipPrefab.h/.cpp          # Transform3D, Tag, MeshRenderer, ShipControl, ShipMovement, RigidBody3D
-│   └── SkyboxPrefab.h/.cpp             # SkyboxComponent entity
+│   └── CameraPrefab.h/.cpp             # Transform3D + CameraComponent
 │
 └── scenes/
-    └── BaseScene.h/.cpp                # entry scene; loads camera+spaceship+skybox prefabs; unload() is stub
+    └── Scene.h/.cpp                # entry scene
 ```
